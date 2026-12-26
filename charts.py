@@ -5,6 +5,7 @@ import analysis
 CATEGORY_COLORS = {"Hypertension": "#dc3c3d", "Elevated": "#fbb315", "Normal": "#0aac23"}
 STATUS_COLORS = {"Complete": "#338ced", "Incomplete": "#fbb315", "Missing": "#dc3c3d"}
 LINE_COLORS = {"Systolic": "#e76624", "Diastolic": "#338ced"}
+HEART_RATE_COLOR = "#9b59b6"
 LIMIT_COLOR = "#888888"
 
 
@@ -31,14 +32,21 @@ def draw_trend(trend, period):
             hovertemplate="%{y:.0f} mmHg",
         )
 
+    ## heart rate shares the axis, since its numbers fall in a similar range. It is dotted because its unit is bpm
+    figure.add_scatter(
+        x=trend["time"], y=trend["pulse"], name="Heart rate",
+        mode="lines+markers", line=dict(color=HEART_RATE_COLOR, width=2, dash="dot"), marker=dict(size=5),
+        hovertemplate="%{y:.0f} bpm",
+    )
+
     ## thin lines mark where hypertension starts for each measure
     for limit in [analysis.HYPERTENSION_SYSTOLIC, analysis.HYPERTENSION_DIASTOLIC]:
         figure.add_hline(y=limit, line=dict(color=LIMIT_COLOR, width=1))
 
-    ## tapping a date shows both values together
+    ## tapping a date shows all the values together
     figure.update_layout(hovermode="x unified")
     figure.update_xaxes(tickformat="%H:%M" if period == "Day" else "%b %d", nticks=6, showgrid=False)
-    figure.update_yaxes(title="mmHg")
+    figure.update_yaxes(title="mmHg or bpm")
     return set_layout(figure, height=300)
 
 

@@ -219,9 +219,9 @@ def label_periods(period, end_date):
 
 def get_trend(readings, period):
     """Return single readings for a day, or daily averages for longer periods."""
-    trend = readings[["time", "systolic", "diastolic"]]
+    trend = readings[["time", *MEASURES]]
     if period != "Day":
-        trend = trend.groupby(trend["time"].dt.normalize())[["systolic", "diastolic"]].mean().round().reset_index()
+        trend = trend.groupby(trend["time"].dt.normalize())[MEASURES].mean().round().reset_index()
     return trend
 
 

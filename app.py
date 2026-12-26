@@ -106,7 +106,8 @@ def show_overview(current, period, columns):
     values_shown = "Each point is one reading." if period == "Day" else "Each point is a daily average."
     st.caption(
         f"{values_shown} The gray lines mark where hypertension starts: "
-        f"{analysis.HYPERTENSION_SYSTOLIC} systolic and {analysis.HYPERTENSION_DIASTOLIC} diastolic."
+        f"{analysis.HYPERTENSION_SYSTOLIC} systolic and {analysis.HYPERTENSION_DIASTOLIC} diastolic. "
+        "They do not apply to heart rate, the dotted line in bpm. Tap a name above the chart to hide or show its line."
     )
 
     st.markdown("**Readings by category**")
